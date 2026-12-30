@@ -8,8 +8,18 @@
     <!-- 대표 URL (중복 색인 방지 - 본인 도메인에 맞게 확인) -->
     <link rel="canonical" href="https://callvan.github.io/goodcallvan/">
     <link rel="alternate" hreflang="ko" href="https://callvan.github.io/goodcallvan/">
-    <link rel="alternate" hreflang="ja" href="https://callvan.github.io/goodcallvan/?lang=jp">
+    <link rel="alternate" hreflang="ja" href="https://callvan.github.io/goodcallvan/jp/">
     <link rel="alternate" hreflang="x-default" href="https://callvan.github.io/goodcallvan/">
+
+    <!-- 기존 ?lang=jp · ?lang=ja 링크 호환: 일본어 정적 페이지(/goodcallvan/jp/)로 이동 (중복 색인 방지) -->
+    <script>
+        (function() {
+            var lang = new URLSearchParams(window.location.search).get('lang');
+            if (lang === 'jp' || lang === 'ja') {
+                window.location.replace('/goodcallvan/jp/' + window.location.hash);
+            }
+        })();
+    </script>
 
     <!-- 검색엔진 소유권 확인 태그 (각 도구에서 발급받은 코드 입력 후 주석 해제) -->
     <!-- <meta name="google-site-verification" content="여기에_구글_인증코드_입력"> -->
@@ -913,8 +923,8 @@
             </nav>
 
             <div class="lang-switch">
-                <button type="button" class="lang-btn active" id="btn-kr" onclick="setLang('kr')">🇰🇷 한국어</button>
-                <button type="button" class="lang-btn" id="btn-jp" onclick="setLang('jp')">🇯🇵 日本語</button>
+                <a href="/goodcallvan/" class="lang-btn active" id="btn-kr" hreflang="ko" lang="ko" aria-current="page">🇰🇷 한국어</a>
+                <a href="/goodcallvan/jp/" class="lang-btn" id="btn-jp" hreflang="ja" lang="ja">🇯🇵 日本語</a>
             </div>
         </div>
     </header>
@@ -1443,30 +1453,6 @@
             <span data-lang="jp">💚 LINE相談</span>
         </a>
     </div>
-
-    <script>
-        function setLang(lang) {
-            const isJp = (lang === 'jp');
-            document.body.className = isJp ? 'lang-jp' : 'lang-kr';
-            document.getElementById('btn-kr').classList.toggle('active', !isJp);
-            document.getElementById('btn-jp').classList.toggle('active', isJp);
-            document.documentElement.lang = isJp ? 'ja' : 'ko';
-
-            if (isJp) {
-                document.title = '金海空港 コールバン | 7人乗りスタリア特装ロングボディ・釜山＆全国定額送迎';
-            } else {
-                document.title = '김해공항 콜밴 | 스타리아 7인승 특장 롱바디 · 부산·경남 정액제 · 정식허가 영업용';
-            }
-        }
-
-        // URL 파라미터(?lang=jp)로 진입 시 자동 일본어 전환
-        (function() {
-            const params = new URLSearchParams(window.location.search);
-            if (params.get('lang') === 'jp' || params.get('lang') === 'ja') {
-                setLang('jp');
-            }
-        })();
-    </script>
 
   <!-- 문의 클릭(전화·문자·카카오) 이벤트 -->
   <script>

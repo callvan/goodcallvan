@@ -44,7 +44,7 @@
 ## 주요 페이지
 
 - [메인 — 김해공항 콜밴 7인승 스타리아 정액제](https://callvan.github.io/goodcallvan/): 차량·요금표·운행 지역·FAQ
-- [日本語ページ — 金海空港コールバン](https://callvan.github.io/goodcallvan/?lang=jp): 일본어 요금·예약 안내
+- [日本語ページ — 金海空港コールバン](https://callvan.github.io/goodcallvan/jp/): 일본어 요금·예약 안내
 
 ## 지도·플레이스에서 찾기
 
